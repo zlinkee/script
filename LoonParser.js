@@ -4,7 +4,6 @@ var drop = "";
 var wipe = "";
 var name = "";
 var rank = "";
-var sort = "";
 var flag = false;
 var ua   = false;
 var note = false;
@@ -18,7 +17,6 @@ function param() {
     wipe = args.wipe != null ? String(args.wipe) : wipe;
     name = args.name != null ? String(args.name) : name;
     rank = args.rank != null ? String(args.rank) : rank;
-    sort = args.sort != null ? String(args.sort) : sort;
     note = args.note === true || args.note === "true";
     ua = args.ua === true || args.ua === "true";
     flag = args.flag === true || args.flag === "true";
@@ -293,19 +291,6 @@ function rename(entries) {
             var ranked = results.map(function (entry, idx) { return { entry: entry, idx: idx, r: getRankOrder(entry.title) }; });
             ranked.sort(function (a, b) { return a.r !== b.r ? a.r - b.r : a.idx - b.idx; });
             results = ranked.map(function (wrap) { return wrap.entry; });
-        }
-    }
-
-    if (sort && results.length > 1) {
-        var orderKeys = sort.split(">").map(function (k) { return k.trim(); }).filter(function (k) { return k.length > 0; });
-        if (orderKeys.length > 0) {
-            function getRank(title) {
-                for (var r = 0; r < orderKeys.length; r++) if (title.indexOf(orderKeys[r]) > -1) return r;
-                return orderKeys.length;
-            }
-            var indexed = results.map(function (entry, idx) { return { entry: entry, idx: idx, rank: getRank(entry.title) }; });
-            indexed.sort(function (a, b) { return a.rank !== b.rank ? a.rank - b.rank : a.idx - b.idx; });
-            results = indexed.map(function (wrap) { return wrap.entry; });
         }
     }
 
